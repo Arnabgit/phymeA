@@ -7,32 +7,40 @@
   <style>
     :root {
       --bg: #0b1120;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%), radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.12), transparent 40%);
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+                 radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.12), transparent 40%);
+      --header-bg: rgba(11, 17, 32, 0.85);
       --surface: #111827;
       --surface-2: #1e293b;
       --border: #273449;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
       --accent-2: #818cf8;
       --live: #10b981;
       --live-bg: rgba(16, 185, 129, 0.14);
+      --live-border: rgba(16, 185, 129, 0.35);
       --soon: #f59e0b;
       --soon-bg: rgba(245, 158, 11, 0.14);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     [data-theme="light"] {
       --bg: #f8fafc;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08), transparent 40%), radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.08), transparent 40%);
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08), transparent 40%),
+                 radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.08), transparent 40%);
+      --header-bg: rgba(248, 250, 252, 0.88);
       --surface: #ffffff;
       --surface-2: #f1f5f9;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
+      --accent-bg: rgba(2, 132, 199, 0.1);
       --accent-2: #4f46e5;
       --live: #059669;
       --live-bg: rgba(5, 150, 105, 0.12);
+      --live-border: rgba(5, 150, 105, 0.32);
       --soon: #d97706;
       --soon-bg: rgba(217, 119, 6, 0.12);
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -52,7 +60,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -94,7 +102,7 @@
       border-radius: 999px;
       background: var(--live-bg);
       color: var(--live);
-      border: 1px solid color-mix(in srgb, var(--live) 35%, transparent);
+      border: 1px solid var(--live-border);
     }
     .theme-btn {
       cursor: pointer;
@@ -118,7 +126,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      background: var(--accent-bg);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -241,7 +249,7 @@
         </div>
       </a>
       <div class="nav-actions">
-        <span class="pill-stat" id="liveCount">3 Live Simulations</span>
+        <span class="pill-stat" id="liveCount">4 Live Simulations</span>
         <button class="theme-btn" id="themeToggle" type="button">☀ Light Mode</button>
       </div>
     </div>
@@ -273,6 +281,8 @@
   </footer>
 
   <script>
+    // To add another HTML file (including extra semiconductor files),
+    // copy one { ... } block below, change the title/url, and set status: "live".
     const SIMULATIONS = [
       {
         chapter: "Ch 1 · Electric Charges & Fields",
@@ -295,12 +305,33 @@
       {
         chapter: "Ch 14 · Semiconductor Electronics",
         unit: "Semiconductors",
-        title: "Intrinsic Semiconductor (Si / Ge) — NCERT Lattice",
-        desc: "Visualize NCERT +4 atomic cores, parallel double-line covalent bonds, thermal electron-hole generation (0–600 K), curved electron hopping, E⃗ drift, and live energy bands.",
+        title: "Intrinsic Semiconductor (Si / Ge) — Lattice Animation",
+        desc: "Visualize +4 atomic cores, parallel double-line covalent bonds, thermal electron-hole generation (0–600 K), curved electron hopping, E⃗ drift, and live energy bands.",
         formula: "nₑ = nₕ = nᵢ   |   I = Iₑ + Iₕ",
         url: "intrinsic-semiconductor.html",
         status: "live"
       },
+      {
+        chapter: "Ch 14 · Semiconductor Electronics",
+        unit: "Semiconductors",
+        title: "p-Type, n-Type & p–n Junction Diode (NCERT Lab)",
+        desc: "Step through trivalent/pentavalent doping, diffusion vs. drift, depletion region formation, and forward/reverse biasing with live I–V and potential-hill curves.",
+        formula: "I_diff = I_drift (eq.)   |   I = I₀(e^(eV/ηkT) − 1)",
+        url: "pn-junction-doping.html",
+        status: "live"
+      },
+      // Example: uncomment the block below if you want a 3rd semiconductor HTML card
+      /*
+      {
+        chapter: "Ch 14 · Semiconductor Electronics",
+        unit: "Semiconductors",
+        title: "Intrinsic Semiconductor (Alternative Version)",
+        desc: "Second version of the intrinsic semiconductor crystal animation.",
+        formula: "nₑ = nₕ = nᵢ",
+        url: "intrinsic-semiconductor-v2.html",
+        status: "live"
+      },
+      */
       {
         chapter: "Ch 2 · Electrostatic Potential & Capacitance",
         unit: "Electrostatics",
@@ -352,15 +383,6 @@
         title: "Photoelectric Effect & Stopping Potential",
         desc: "Vary frequency ν, intensity, and collector potential to observe electron emission and Einstein's photoelectric graph.",
         formula: "K_max = hν − φ₀ = eV₀",
-        url: "#",
-        status: "soon"
-      },
-      {
-        chapter: "Ch 14 · Semiconductor Electronics",
-        unit: "Semiconductors",
-        title: "P–N Junction Diode (Forward & Reverse Bias)",
-        desc: "Watch majority/minority carriers, barrier potential, and depletion layer width respond to bias voltage.",
-        formula: "I = I₀(e^(eV/ηkT) − 1)",
         url: "#",
         status: "soon"
       }
